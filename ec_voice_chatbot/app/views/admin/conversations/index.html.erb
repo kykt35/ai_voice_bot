@@ -1,0 +1,24 @@
+<h1>会話一覧</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>ユーザー識別子</th>
+      <th>開始日時</th>
+      <th>最終更新</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @conversations.each do |conversation| %>
+      <tr>
+        <td><%= conversation.id %></td>
+        <td><%= conversation.user_identifier.presence || "-" %></td>
+        <td><%= l conversation.created_at %></td>
+        <td><%= l conversation.updated_at %></td>
+        <td><%= link_to "詳細", [:admin, conversation] %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

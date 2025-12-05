@@ -1,0 +1,19 @@
+<h1>会話詳細 (#<%= @conversation.id %>)</h1>
+
+<p>
+  <strong>ユーザー識別子:</strong>
+  <%= @conversation.user_identifier.presence || "-" %>
+</p>
+
+<h2>メッセージ</h2>
+
+<ul>
+  <% @messages.each do |message| %>
+    <li>
+      [<%= message.role %>] (<%= l message.created_at %>)<br>
+      <%= simple_format message.content %>
+    </li>
+  <% end %>
+</ul>
+
+<p><%= link_to "一覧に戻る", admin_conversations_path %></p>

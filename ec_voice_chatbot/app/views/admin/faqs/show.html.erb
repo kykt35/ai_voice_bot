@@ -1,0 +1,21 @@
+<h1>FAQ詳細</h1>
+
+<p>
+  <strong>質問:</strong><br>
+  <%= simple_format @faq.question %>
+</p>
+
+<p>
+  <strong>回答:</strong><br>
+  <%= simple_format @faq.answer %>
+</p>
+
+<p>
+  <strong>カテゴリ:</strong>
+  <%= @faq.category %>
+</p>
+
+<p>
+  <%= link_to "編集", edit_admin_faq_path(@faq) %> |
+  <%= link_to "一覧に戻る", admin_faqs_path %>
+</p>

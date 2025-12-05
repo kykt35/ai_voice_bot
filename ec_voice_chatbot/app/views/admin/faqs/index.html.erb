@@ -1,0 +1,28 @@
+<h1>FAQ一覧</h1>
+
+<p><%= link_to "新規FAQ作成", new_admin_faq_path %></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>質問</th>
+      <th>カテゴリ</th>
+      <th>作成日時</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @faqs.each do |faq| %>
+      <tr>
+        <td><%= truncate(faq.question, length: 50) %></td>
+        <td><%= faq.category %></td>
+        <td><%= l faq.created_at %></td>
+        <td>
+          <%= link_to "表示", [:admin, faq] %> |
+          <%= link_to "編集", edit_admin_faq_path(faq) %> |
+          <%= link_to "削除", [:admin, faq], data: { turbo_method: :delete, turbo_confirm: "削除してよろしいですか？" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

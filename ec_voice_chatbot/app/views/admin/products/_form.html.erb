@@ -1,0 +1,41 @@
+<%= form_with(model: [:admin, @product]) do |f| %>
+  <% if @product.errors.any? %>
+    <div class="errors">
+      <h2><%= @product.errors.count %>件のエラーがあります。</h2>
+      <ul>
+        <% @product.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name, "商品名" %><br>
+    <%= f.text_field :name %>
+  </div>
+
+  <div>
+    <%= f.label :description, "商品説明" %><br>
+    <%= f.text_area :description, rows: 5 %>
+  </div>
+
+  <div>
+    <%= f.label :price, "価格(円)" %><br>
+    <%= f.number_field :price %>
+  </div>
+
+  <div>
+    <%= f.label :category, "カテゴリ" %><br>
+    <%= f.text_field :category %>
+  </div>
+
+  <div>
+    <%= f.label :stock, "在庫数" %><br>
+    <%= f.number_field :stock %>
+  </div>
+
+  <div>
+    <%= f.submit %>
+  </div>
+<% end %>

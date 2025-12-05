@@ -1,0 +1,31 @@
+<h1>商品詳細</h1>
+
+<p>
+  <strong>商品名:</strong>
+  <%= @product.name %>
+</p>
+
+<p>
+  <strong>商品説明:</strong><br>
+  <%= simple_format @product.description %>
+</p>
+
+<p>
+  <strong>カテゴリ:</strong>
+  <%= @product.category %>
+</p>
+
+<p>
+  <strong>価格:</strong>
+  <%= number_to_currency(@product.price, unit: "¥") %>
+</p>
+
+<p>
+  <strong>在庫数:</strong>
+  <%= @product.stock %>
+</p>
+
+<p>
+  <%= link_to "編集", edit_admin_product_path(@product) %> |
+  <%= link_to "一覧に戻る", admin_products_path %>
+</p>
