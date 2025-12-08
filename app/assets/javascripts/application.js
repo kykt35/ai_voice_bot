@@ -21,6 +21,8 @@
 
     let conversationId = null;
     let voiceEnabled = true;
+    let activeAudio = null;
+    let activeAudioUrl = null;
 
     const button = createElement("button", "chat-widget-button", "💬");
     const windowEl = createElement("div", "chat-widget-window");
@@ -58,8 +60,8 @@
     voiceCheckbox.checked = true;
     voiceCheckbox.addEventListener("change", () => {
       voiceEnabled = voiceCheckbox.checked;
-      if (!voiceEnabled && window.speechSynthesis) {
-        window.speechSynthesis.cancel();
+      if (!voiceEnabled) {
+        stopPlayback();
       }
     });
     voiceLabel.prepend(voiceCheckbox);
@@ -84,12 +86,70 @@
       windowEl.style.display = "none";
     });
 
-    function speak(text) {
+    function cleanupAudio() {
+      if (activeAudio) {
+        activeAudio.removeEventListener("ended", cleanupAudio);
+        activeAudio.removeEventListener("error", cleanupAudio);
+        activeAudio.pause();
+        activeAudio = null;
+      }
+      if (activeAudioUrl) {
+        URL.revokeObjectURL(activeAudioUrl);
+        activeAudioUrl = null;
+      }
+    }
+
+    function stopPlayback() {
+      cleanupAudio();
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function playFallbackSpeech(text) {
       if (!voiceEnabled || !window.speechSynthesis) return;
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "ja-JP";
       window.speechSynthesis.speak(utter);
+    }
+
+    async function speak(text) {
+      if (!voiceEnabled) {
+        stopPlayback();
+        return;
+      }
+
+      stopPlayback();
+
+      try {
+        const res = await fetch("/api/v1/text_to_speech", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ content: text })
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        const { audio_base64: audioBase64 } = await res.json();
+        if (!audioBase64) {
+          throw new Error("audio_base64 is missing");
+        }
+
+        const binary = Uint8Array.from(atob(audioBase64), (char) => char.charCodeAt(0));
+        const blob = new Blob([binary], { type: "audio/mpeg" });
+        activeAudioUrl = URL.createObjectURL(blob);
+        activeAudio = new Audio(activeAudioUrl);
+        activeAudio.addEventListener("ended", cleanupAudio);
+        activeAudio.addEventListener("error", cleanupAudio);
+        await activeAudio.play();
+      } catch (error) {
+        console.error("OpenAI TTS playback failed", error);
+        cleanupAudio();
+        playFallbackSpeech(text);
+      }
     }
 
     async function ensureConversation() {

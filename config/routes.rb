@@ -12,6 +12,7 @@ Rails.application.routes.draw do
       resources :conversations, only: %i[create show] do
         resources :messages, only: %i[index create]
       end
+      post "text_to_speech", to: "text_to_speech#create"
     end
   end
 end
