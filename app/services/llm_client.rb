@@ -34,7 +34,6 @@ class LlmClient
 
   def self.post_json(api_key:, payload:)
     conn = Faraday.new(url: OPENAI_API_URL) do |f|
-      f.request :retry, max: 1, interval: 0.1
       f.request :json
       f.response :raise_error
       f.adapter Faraday.default_adapter

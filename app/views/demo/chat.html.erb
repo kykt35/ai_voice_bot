@@ -1,0 +1,56 @@
+<div class="demo-page">
+  <header class="demo-hero">
+    <h1>AIボイスチャット デモ</h1>
+    <p>
+      このページでは、音声入力や音声読み上げを含むチャットフローを手早く確認できます。
+      右下のチャットボタンを押してウィジェットを開き、質問を入力または音声で話しかけてください。
+    </p>
+  </header>
+
+  <section class="demo-panel">
+    <h2>テスト手順</h2>
+    <ol>
+      <li>「💬」ボタンでチャットウィジェットを開きます。</li>
+      <li>任意のメッセージを入力し、送信またはマイクアイコンで音声入力を開始します。</li>
+      <li>音声再生のチェックを外すと、音声読み上げを止められます。</li>
+      <li>応答が返ってこないときは、ブラウザのコンソールを確認してください。</li>
+    </ol>
+  </section>
+
+  <section class="demo-panel split">
+    <div>
+      <h3>推奨の検証ポイント</h3>
+      <ul>
+        <li>連続したメッセージを送って会話が切れないか確認する。</li>
+        <li>音声入力と手動入力の切り替えがスムーズか試す。</li>
+        <li>音声読み上げをオン/オフしたときの挙動を比較する。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>APIへの鍵</h3>
+      <p>
+        チャットは `POST /api/v1/conversations` で会話を作成し、
+        `POST /api/v1/conversations/:conversation_id/messages` でメッセージを送信しています。
+        エラー時のレスポンスを観察するには、開発ツールのネットワークタブを確認してください。
+      </p>
+    </div>
+  </section>
+
+  <section class="demo-panel">
+    <h2>よくある試験内容</h2>
+    <div class="demo-card-list">
+      <article class="demo-card">
+        <h4>会話の文脈維持</h4>
+        <p>複数のメッセージを連続送信し、AIが前提を失っていないか確認します。</p>
+      </article>
+      <article class="demo-card">
+        <h4>音声品質</h4>
+        <p>マイクボタンで音声認識が反応するか、読み上げ音声が明瞭かを確認します。</p>
+      </article>
+      <article class="demo-card">
+        <h4>ネットワーク障害</h4>
+        <p>API呼び出し中に失敗させ、フォールバックメッセージが表示されるかチェックします。</p>
+      </article>
+    </div>
+  </section>
+</div>
