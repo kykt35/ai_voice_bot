@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  root "demo#chat"
   get "demo/chat", to: "demo#chat"
 
   namespace :admin do
